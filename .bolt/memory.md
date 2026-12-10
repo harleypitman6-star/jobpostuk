@@ -17,7 +17,9 @@
 ## Decisions, constraints & rationale
 
 - Framework locked: Vite + React.
+- Package manager is Bun (per lockfile) — npm installs crash; dependencies were restored with Bun (~550 packages).
 - No `.bolt/prompt` present; no authoritative user instructions yet.
+- No app code changes were needed for the dev-server fix — the issue was purely missing dependencies/incorrect tooling.
 
 ## Open questions & assumptions
 
