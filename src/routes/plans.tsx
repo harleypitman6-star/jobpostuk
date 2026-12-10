@@ -102,8 +102,8 @@ function Plans() {
             </p>
             <ul className="my-6 space-y-2">
               {p.features.map((f) => (
-                <li key={f} className="flex items-center gap-2">
-                  <Check className="size-4 text-primary" /> {f}
+                <li key={f} className="flex items-start gap-2">
+                  <Check className="mt-0.5 size-4 shrink-0 text-primary" /> {f}
                 </li>
               ))}
             </ul>
