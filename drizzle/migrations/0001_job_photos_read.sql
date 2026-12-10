@@ -1,0 +1,1 @@
+CREATE POLICY "Anyone can view job photos" ON storage.objects FOR SELECT TO anon, authenticated USING (bucket_id = 'job-photos');

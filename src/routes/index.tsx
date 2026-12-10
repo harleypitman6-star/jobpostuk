@@ -3,12 +3,14 @@ import { useServerFn } from "@tanstack/react-start";
 import { useMutation } from "@tanstack/react-query";
 import { useRef, useState, type ReactNode } from "react";
 import { toast } from "sonner";
-import { Camera, Check, Copy, Facebook, Instagram, Loader2, RefreshCw, Hash } from "lucide-react";
+import { Camera, Check, Copy, Share2, Facebook, Instagram, Loader2, RefreshCw, Hash } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { generateCaptions, type CaptionResult } from "@/lib/caption.functions";
+import { shareJob } from "@/lib/shared-jobs";
+import { Link } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -72,7 +74,7 @@ function Index() {
   const gen = useServerFn(generateCaptions);
   const mutation = useMutation({
     mutationFn: gen,
-    onSuccess: (r) => (r.ok ? setResult(r) : toast.error(r.error)),
+    onSuccess: (r) => { if (r.ok) { setResult(r); setShared(false); } else toast.error(r.error); },
     onError: () => toast.error("Something went wrong. Please try again."),
   });
 
@@ -85,6 +87,13 @@ function Index() {
       toast.error("Couldn't read that image. Try a JPG or PNG.");
     }
   };
+
+  const [shared, setShared] = useState(false);
+  const share = useMutation({
+    mutationFn: shareJob,
+    onSuccess: () => { setShared(true); toast.success("Shared to the gallery"); },
+    onError: () => toast.error("Couldn't share that job. Please try again."),
+  });
 
   const canSubmit = !!image && note.trim().length >= 3 && !mutation.isPending;
   const submit = () => image && mutation.mutate({ data: { imageDataUrl: image, note, town, trade } });
@@ -176,6 +185,17 @@ function Index() {
                   <div className="flex flex-wrap gap-2">
                     {result.hashtags.map((h) => <span key={h} className="rounded-full bg-accent px-3 py-1 text-sm font-medium text-accent-foreground">{h}</span>)}
                   </div>
+                </div>
+                <div className="rounded-xl border bg-card p-5 shadow-sm">
+                  <h2 className="font-semibold">Show it off to other trades</h2>
+                  <p className="mt-1 text-sm text-muted-foreground">Add this photo and caption to the public gallery so others can find your work.</p>
+                  {shared ? (
+                    <Button variant="outline" className="mt-4" asChild><Link to="/explore">See it in the gallery</Link></Button>
+                  ) : (
+                    <Button className="mt-4" disabled={share.isPending || !image} onClick={() => image && share.mutate({ imageDataUrl: image, note, caption: result.facebook, town, trade })}>
+                      {share.isPending ? <Loader2 className="animate-spin" /> : <Share2 />} Share to gallery
+                    </Button>
+                  )}
                 </div>
               </>
             )}
