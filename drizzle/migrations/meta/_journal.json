@@ -15,6 +15,13 @@
       "when": 1796899030130,
       "tag": "0001_job_photos_read",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796899152689,
+      "tag": "0002_lock_down_shared_jobs",
+      "breakpoints": true
     }
   ]
 }

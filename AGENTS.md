@@ -30,6 +30,6 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project rules
-- Caption generation is stateless (photo resized in browser, sent to `generateCaptions`). Only jobs a user explicitly shares are stored: `shared_jobs` table + private `job-photos` bucket read via signed URLs (workspace blocks public buckets).
+- Caption generation is stateless (photo resized in browser, sent to `generateCaptions`). Only jobs a user explicitly shares are stored: `shared_jobs` table + private `job-photos` bucket accessed only through server functions in src/lib/shared-jobs.functions.ts using the admin client; no anon table or storage policies (security fix), photos served as signed URLs.
 - AI calls use @lovable.dev/ai-gateway `streamResponse` with strict json_schema output, read to completion on the server.
 - The site header with the slide-out menu lives in src/components/site-header.tsx and is rendered once in __root.tsx so every page shares it.

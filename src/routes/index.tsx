@@ -9,7 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { generateCaptions, type CaptionResult } from "@/lib/caption.functions";
-import { shareJob } from "@/lib/shared-jobs";
+import { shareJob } from "@/lib/shared-jobs.functions";
 import { Link } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/")({
@@ -89,9 +89,10 @@ function Index() {
   };
 
   const [shared, setShared] = useState(false);
+  const shareFn = useServerFn(shareJob);
   const share = useMutation({
-    mutationFn: shareJob,
-    onSuccess: () => { setShared(true); toast.success("Shared to the gallery"); },
+    mutationFn: shareFn,
+    onSuccess: (r) => { if (r.ok) { setShared(true); toast.success("Shared to the gallery"); } else toast.error("Couldn't share that job. Please try again."); },
     onError: () => toast.error("Couldn't share that job. Please try again."),
   });
 
@@ -192,7 +193,7 @@ function Index() {
                   {shared ? (
                     <Button variant="outline" className="mt-4" asChild><Link to="/explore">See it in the gallery</Link></Button>
                   ) : (
-                    <Button className="mt-4" disabled={share.isPending || !image} onClick={() => image && share.mutate({ imageDataUrl: image, note, caption: result.facebook, town, trade })}>
+                    <Button className="mt-4" disabled={share.isPending || !image} onClick={() => image && share.mutate({ data: { imageDataUrl: image, note, caption: result.facebook, town, trade } })}>
                       {share.isPending ? <Loader2 className="animate-spin" /> : <Share2 />} Share to gallery
                     </Button>
                   )}
