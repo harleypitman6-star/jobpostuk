@@ -32,3 +32,4 @@ use the editor.
 ## Project rules
 - Caption generation is stateless: photo is resized in the browser and sent to `generateCaptions` (src/lib/caption.functions.ts); nothing is stored, so no database is needed.
 - AI calls use @lovable.dev/ai-gateway `streamResponse` with strict json_schema output, read to completion on the server.
+- The site header with the slide-out menu lives in src/components/site-header.tsx and is rendered once in __root.tsx so every page shares it.

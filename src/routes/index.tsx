@@ -92,13 +92,6 @@ function Index() {
 
   return (
     <div className="min-h-screen font-sans">
-      <div className="hazard-stripe h-2" />
-      <header className="mx-auto flex max-w-6xl items-center justify-between px-5 py-5">
-        <span className="font-display text-2xl tracking-tight">
-          JOB<span className="text-primary">POST</span>
-        </span>
-        <span className="hidden text-sm text-muted-foreground sm:block">For builders, sparkies, plumbers & every trade</span>
-      </header>
 
       <main className="mx-auto max-w-6xl px-5 pb-20">
         <section className="py-8 md:py-12">
