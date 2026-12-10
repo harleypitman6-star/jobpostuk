@@ -1,5 +1,5 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { Check, Crown } from "lucide-react";
+import { ArrowRight, Check, Crown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 
@@ -84,8 +84,8 @@ function Plans() {
                 choose(p);
               }
             }}
-            className={`group relative flex cursor-pointer flex-col rounded-xl border bg-card p-6 shadow-sm transition-all duration-200 hover:-translate-y-1.5 hover:border-primary hover:shadow-xl hover:shadow-primary/20 hover:ring-1 hover:ring-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary active:translate-y-0 active:scale-[0.99] ${
-              p.highlight ? "border-primary ring-2 ring-primary" : ""
+            className={`group relative flex cursor-pointer flex-col rounded-2xl border-2 border-primary/30 bg-card p-7 shadow-sm transition-all duration-200 hover:-translate-y-1.5 hover:border-primary hover:shadow-xl hover:shadow-primary/20 hover:ring-1 hover:ring-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary active:translate-y-0 active:scale-[0.99] ${
+              p.highlight ? "border-primary ring-4 ring-primary/40 md:scale-105" : ""
             }`}
           >
             {p.highlight && (
@@ -110,26 +110,21 @@ function Plans() {
             <div className="mt-auto">
               {p.paid ? (
                 <Button
-                  variant={p.highlight ? "default" : "outline"}
-                  className={`w-full font-bold transition-all group-hover:scale-[1.02] ${
-                    p.highlight
-                      ? ""
-                      : "border-primary text-primary group-hover:bg-primary group-hover:text-primary-foreground"
-                  }`}
+                                    className="h-12 w-full text-base font-bold shadow-lg shadow-primary/30 transition-all group-hover:scale-[1.03]"
                   onClick={(e) => {
                     e.stopPropagation();
                     toast("Payments are coming soon");
                   }}
                 >
-                  {p.cta}
+                  {p.cta} <ArrowRight className="size-5 transition-transform group-hover:translate-x-1" />
                 </Button>
               ) : (
                 <Button
                   variant="outline"
-                  className="w-full transition-all group-hover:scale-[1.02] group-hover:border-primary group-hover:text-primary"
+                  className="h-12 w-full border-2 border-primary text-base font-bold text-primary transition-all group-hover:scale-[1.03] group-hover:bg-primary group-hover:text-primary-foreground"
                   asChild
                 >
-                  <Link to="/">{p.cta}</Link>
+                  <Link to="/">{p.cta} <ArrowRight className="size-5" /></Link>
                 </Button>
               )}
             </div>
