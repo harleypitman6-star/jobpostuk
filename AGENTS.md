@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Caption generation is stateless: photo is resized in the browser and sent to `generateCaptions` (src/lib/caption.functions.ts); nothing is stored, so no database is needed.
+- AI calls use @lovable.dev/ai-gateway `streamResponse` with strict json_schema output, read to completion on the server.
