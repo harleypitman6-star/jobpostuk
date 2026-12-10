@@ -18,8 +18,8 @@ export const Route = createFileRoute("/plans")({
 });
 
 const plans = [
-  { name: "Free", price: "£0", per: "forever", features: ["5 captions a month", "Facebook & Instagram captions", "Local hashtags"], cta: "Current plan", highlight: false },
-  { name: "Pro", price: "£9", per: "per month", features: ["Unlimited captions", "Facebook & Instagram captions", "Local hashtags", "Priority writing speed"], cta: "Upgrade to Pro", highlight: true },
+  { name: "Free", price: "£0", per: "forever", features: ["Short, simple captions", "Facebook & Instagram captions", "Local hashtags"], cta: "Current plan", highlight: false },
+  { name: "Pro", price: "£9", per: "per month", features: ["Everything in Free", "Longer, more detailed captions", "Richer job descriptions that sell your work", "More local hashtags"], cta: "Upgrade to Pro", highlight: true },
 ];
 
 function Plans() {
