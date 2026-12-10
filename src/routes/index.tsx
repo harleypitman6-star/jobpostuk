@@ -53,11 +53,11 @@ function CopyButton({ text, label }: { text: string; label: string }) {
       onClick={async () => {
         await navigator.clipboard.writeText(text);
         setDone(true);
-        toast.success(`${label || "Caption"} copied`);
+        toast.success(`${label} copied`);
         setTimeout(() => setDone(false), 1800);
       }}
     >
-      {done ? <Check /> : <Copy />} {done ? "Copied" : label ? `Copy ${label}` : "Copy"}
+      {done ? <Check /> : <Copy />} {done ? "Copied" : `Copy ${label}`}
     </Button>
   );
 }
@@ -173,8 +173,8 @@ function Index() {
             )}
             {result && (
               <>
-                <CaptionCard icon={<Facebook className="size-5" />} title="Facebook" text={result.facebook} copyText={`${result.facebook}\n\n${tags}`} image={image} />
-                <CaptionCard icon={<Instagram className="size-5" />} title="Instagram" text={result.instagram} copyText={`${result.instagram}\n.\n.\n${tags}`} image={image} />
+                <CaptionCard icon={<Facebook className="size-5" />} title="Facebook" text={result.facebook} copyText={`${result.facebook}\n\n${tags}`} />
+                <CaptionCard icon={<Instagram className="size-5" />} title="Instagram" text={result.instagram} copyText={`${result.instagram}\n.\n.\n${tags}`} />
                 <div className="rounded-xl border bg-card p-5 shadow-sm">
                   <div className="mb-3 flex items-center justify-between gap-3">
                     <h2 className="flex items-center gap-2 font-semibold"><Hash className="size-5 text-primary" /> Local hashtags</h2>
@@ -193,41 +193,15 @@ function Index() {
   );
 }
 
-async function shareTo(platform: "Facebook" | "Instagram", text: string, image: string | null) {
-  try {
-    await navigator.clipboard.writeText(text);
-  } catch {
-    /* clipboard may be blocked; share sheet still carries the text */
-  }
-  if (image && typeof navigator.share === "function") {
-    try {
-      const blob = await (await fetch(image)).blob();
-      const file = new File([blob], "job.jpg", { type: "image/jpeg" });
-      if (navigator.canShare?.({ files: [file] })) {
-        toast.success(`Caption copied — pick ${platform}, then paste the caption in`);
-        await navigator.share({ files: [file], text });
-        return;
-      }
-    } catch (e) {
-      if (e instanceof DOMException && e.name === "AbortError") return;
-    }
-  }
-  toast.success(`Caption copied — paste it into your ${platform} post`);
-  window.open(platform === "Facebook" ? "https://www.facebook.com/" : "https://www.instagram.com/", "_blank", "noopener");
-}
-
-function CaptionCard({ icon, title, text, copyText, image }: { icon: ReactNode; title: "Facebook" | "Instagram"; text: string; copyText: string; image: string | null }) {
+function CaptionCard({ icon, title, text, copyText }: { icon: ReactNode; title: string; text: string; copyText: string }) {
   return (
     <div className="rounded-xl border bg-card p-5 shadow-sm">
       <div className="mb-3 flex items-center justify-between gap-3">
-        <h2 className="flex items-center gap-2 font-semibold">{title}</h2>
-        <div className="flex shrink-0 gap-2">
-          <Button size="sm" onClick={() => shareTo(title, copyText, image)}>{icon} Post to {title}</Button>
-          <CopyButton text={copyText} label="" />
-        </div>
+        <h2 className="flex items-center gap-2 font-semibold"><span className="text-primary">{icon}</span> {title}</h2>
+        <CopyButton text={copyText} label={title} />
       </div>
       <p className="whitespace-pre-wrap leading-relaxed">{text}</p>
-      <p className="mt-3 text-xs text-muted-foreground">"Post to {title}" copies the caption with hashtags and opens {title} with your photo, ready to paste.</p>
+      <p className="mt-3 text-xs text-muted-foreground">Copy includes the hashtags.</p>
     </div>
   );
 }
