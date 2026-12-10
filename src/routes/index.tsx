@@ -124,7 +124,7 @@ function Index() {
                 onClick={() => fileRef.current?.click()}
                 onDragOver={(e) => e.preventDefault()}
                 onDrop={(e) => { e.preventDefault(); onFile(e.dataTransfer.files[0]); }}
-                className="group relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-lg border-2 border-dashed border-border bg-muted transition-colors hover:border-primary"
+                className="group relative flex aspect-[4/3] w-full cursor-pointer items-center justify-center overflow-hidden rounded-lg border-2 border-dashed border-border bg-muted transition-all hover:-translate-y-0.5 hover:border-primary hover:shadow-lg hover:shadow-primary/20 active:scale-[0.99]"
               >
                 {image ? (
                   <>
@@ -133,8 +133,8 @@ function Index() {
                   </>
                 ) : (
                   <span className="flex flex-col items-center gap-2 text-muted-foreground">
-                    <span className="flex size-14 items-center justify-center rounded-full bg-primary text-primary-foreground"><Camera className="size-6" /></span>
-                    <span className="font-semibold text-foreground">Tap to add a photo</span>
+                    <span className="flex size-14 items-center justify-center rounded-full bg-primary text-primary-foreground transition-transform group-hover:scale-110"><Camera className="size-6" /></span>
+                    <span className="font-semibold text-foreground transition-colors group-hover:text-primary">Tap to add a photo</span>
                     <span className="text-sm">or drag one in</span>
                   </span>
                 )}
@@ -157,7 +157,7 @@ function Index() {
               </div>
             </div>
 
-            <Button size="lg" className="h-12 w-full text-base font-bold" disabled={!canSubmit} onClick={submit}>
+            <Button size="lg" className="h-12 w-full text-base font-bold transition-all hover:scale-[1.01] hover:shadow-lg hover:shadow-primary/30 active:scale-[0.99]" disabled={!canSubmit} onClick={submit}>
               {mutation.isPending ? <><Loader2 className="animate-spin" /> Writing your captions…</> : result ? <><RefreshCw /> Write new versions</> : "Write my captions"}
             </Button>
           </div>
@@ -184,16 +184,16 @@ function Index() {
                     <CopyButton text={tags} label="hashtags" />
                   </div>
                   <div className="flex flex-wrap gap-2">
-                    {result.hashtags.map((h) => <span key={h} className="rounded-full bg-accent px-3 py-1 text-sm font-medium text-accent-foreground">{h}</span>)}
+                    {result.hashtags.map((h) => <span key={h} className="cursor-pointer rounded-full bg-accent px-3 py-1 text-sm font-medium text-accent-foreground transition-colors hover:bg-primary hover:text-primary-foreground" onClick={async () => { await navigator.clipboard.writeText(h); toast.success(`${h} copied`); }}>{h}</span>)}
                   </div>
                 </div>
                 <div className="rounded-xl border bg-card p-5 shadow-sm">
                   <h2 className="font-semibold">Show it off to other trades</h2>
                   <p className="mt-1 text-sm text-muted-foreground">Add this photo and caption to the public gallery so others can find your work.</p>
                   {shared ? (
-                    <Button variant="outline" className="mt-4" asChild><Link to="/explore">See it in the gallery</Link></Button>
+                    <Button variant="outline" className="mt-4 transition-all hover:scale-[1.01] hover:border-primary hover:text-primary active:scale-95" asChild><Link to="/explore">See it in the gallery</Link></Button>
                   ) : (
-                    <Button className="mt-4" disabled={share.isPending || !image} onClick={() => image && share.mutate({ data: { imageDataUrl: image, note, caption: result.facebook, town, trade } })}>
+                    <Button className="mt-4 transition-all hover:scale-[1.01] hover:shadow-lg hover:shadow-primary/30 active:scale-95" disabled={share.isPending || !image} onClick={() => image && share.mutate({ data: { imageDataUrl: image, note, caption: result.facebook, town, trade } })}>
                       {share.isPending ? <Loader2 className="animate-spin" /> : <Share2 />} Share to gallery
                     </Button>
                   )}
@@ -209,7 +209,7 @@ function Index() {
 
 function CaptionCard({ icon, title, text, copyText }: { icon: ReactNode; title: string; text: string; copyText: string }) {
   return (
-    <div className="rounded-xl border bg-card p-5 shadow-sm">
+    <div className="rounded-xl border bg-card p-5 shadow-sm transition-colors hover:border-primary/60">
       <div className="mb-3 flex items-center justify-between gap-3">
         <h2 className="flex items-center gap-2 font-semibold"><span className="text-primary">{icon}</span> {title}</h2>
         <CopyButton text={copyText} label={title} />

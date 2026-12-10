@@ -16,7 +16,7 @@ export function SiteHeader() {
       <header className="mx-auto flex max-w-6xl items-center gap-3 px-5 py-5">
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button variant="outline" size="icon" aria-label="Open menu"><Menu /></Button>
+            <Button variant="outline" size="icon" aria-label="Open menu" className="transition-all hover:-translate-y-0.5 hover:scale-105 hover:border-primary active:scale-95"><Menu /></Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="start" className="w-60">
             {items.map(({ to, label, icon: Icon }) => (
@@ -26,7 +26,7 @@ export function SiteHeader() {
             ))}
           </DropdownMenuContent>
         </DropdownMenu>
-        <Link to="/" className="font-display text-2xl tracking-tight">
+        <Link to="/" className="font-display text-2xl tracking-tight transition-all hover:scale-[1.04] hover:text-primary">
           JOB<span className="text-primary">POST</span>
         </Link>
         <span className="ml-auto hidden text-sm text-muted-foreground sm:block">For builders, sparkies, plumbers & every trade</span>

@@ -86,7 +86,7 @@ function Explore() {
               type="button"
               aria-pressed={active}
               onClick={() => setTrade(t)}
-              className={`rounded-full border px-3 py-1.5 text-sm font-medium transition-colors ${active ? "border-primary bg-primary text-primary-foreground" : "bg-card hover:border-primary"}`}
+              className={`rounded-full border px-3 py-1.5 text-sm font-medium transition-all cursor-pointer hover:-translate-y-0.5 hover:shadow active:scale-95 ${active ? "border-primary bg-primary text-primary-foreground" : "bg-card hover:border-primary hover:text-primary"}`}
             >
               {t}
             </button>
@@ -95,7 +95,7 @@ function Explore() {
         {hasFilters && (
           <button
             type="button"
-            className="px-3 py-1.5 text-sm text-muted-foreground underline"
+            className="cursor-pointer px-3 py-1.5 text-sm text-muted-foreground underline transition-colors hover:text-foreground"
             onClick={() => { setQ(""); setTown(""); navigate({ to: ".", search: { q: "", trade: "", town: "" } }); }}
           >
             Clear filters
@@ -108,13 +108,13 @@ function Explore() {
           <span className="flex size-14 items-center justify-center rounded-full bg-accent text-accent-foreground"><Images className="size-6" /></span>
           <p className="mt-4 font-display text-xl">{hasFilters ? "No jobs match that" : "No shared jobs yet"}</p>
           <p className="mt-2 max-w-sm text-muted-foreground">{hasFilters ? "Try a different word, trade or town." : "Write your captions, then hit “Share to gallery” to be the first."}</p>
-          <Button className="mt-6" asChild><Link to="/">Post your job</Link></Button>
+          <Button className="mt-6 transition-all hover:scale-[1.02] hover:shadow-lg hover:shadow-primary/30 active:scale-95" asChild><Link to="/">Post your job</Link></Button>
         </div>
       ) : (
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {jobs.map((j) => (
-            <article key={j.id} className="overflow-hidden rounded-xl border bg-card shadow-sm">
-              {j.imageUrl && <img src={j.imageUrl} alt={j.note} loading="lazy" className="aspect-[4/3] w-full object-cover" />}
+            <article key={j.id} className="group overflow-hidden rounded-xl border bg-card shadow-sm transition-all hover:-translate-y-1 hover:border-primary hover:shadow-xl hover:shadow-primary/20">
+              {j.imageUrl && <img src={j.imageUrl} alt={j.note} loading="lazy" className="aspect-[4/3] w-full object-cover transition-transform duration-300 group-hover:scale-105" />}
               <div className="space-y-2 p-4">
                 <div className="flex flex-wrap gap-2 text-xs">
                   {j.trade && <span className="flex items-center gap-1 rounded-full bg-accent px-2 py-0.5 text-accent-foreground"><Wrench className="size-3" />{j.trade}</span>}

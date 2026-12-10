@@ -1,5 +1,5 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { Check } from "lucide-react";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { Check, Crown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 
@@ -58,20 +58,46 @@ const plans = [
 ];
 
 function Plans() {
+  const navigate = useNavigate();
+
+  const choose = (p: (typeof plans)[number]) => {
+    if (p.paid) toast("Payments are coming soon");
+    else navigate({ to: "/" });
+  };
+
   return (
     <main className="mx-auto max-w-6xl px-5 pb-20 font-sans">
-      <h1 className="py-8 font-display text-4xl tracking-tight md:text-5xl">
+      <h1 className="pt-8 pb-2 font-display text-4xl tracking-tight md:text-5xl">
         Upgrade your <span className="text-primary">plan</span>
       </h1>
+      <p className="pb-10 text-muted-foreground">Tap any card to choose it.</p>
       <div className="grid gap-6 md:grid-cols-3">
         {plans.map((p) => (
           <div
             key={p.name}
-            className={`rounded-xl border bg-card p-6 shadow-sm ${p.highlight ? "border-primary ring-2 ring-primary" : ""}`}
+            role="button"
+            tabIndex={0}
+            onClick={() => choose(p)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                choose(p);
+              }
+            }}
+            className={`group relative flex cursor-pointer flex-col rounded-xl border bg-card p-6 shadow-sm transition-all duration-200 hover:-translate-y-1.5 hover:border-primary hover:shadow-xl hover:shadow-primary/20 hover:ring-1 hover:ring-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary active:translate-y-0 active:scale-[0.99] ${
+              p.highlight ? "border-primary ring-2 ring-primary" : ""
+            }`}
           >
+            {p.highlight && (
+              <span className="absolute -top-3 left-6 inline-flex items-center gap-1 rounded-full bg-primary px-3 py-1 text-xs font-bold uppercase tracking-wide text-primary-foreground shadow">
+                <Crown className="size-3.5" /> Most popular
+              </span>
+            )}
             <h2 className="text-lg font-semibold">{p.name}</h2>
             <p className="mt-2">
-              <span className="font-display text-4xl">{p.price}</span>{" "}
+              <span className="font-display text-4xl transition-colors group-hover:text-primary">
+                {p.price}
+              </span>{" "}
               <span className="text-muted-foreground">{p.per}</span>
             </p>
             <ul className="my-6 space-y-2">
@@ -81,19 +107,32 @@ function Plans() {
                 </li>
               ))}
             </ul>
-            {p.paid ? (
-              <Button
-                variant={p.highlight ? "default" : "outline"}
-                className={`w-full font-bold ${p.highlight ? "" : "border-primary text-primary hover:bg-primary/10 hover:text-primary"}`}
-                onClick={() => toast("Payments are coming soon")}
-              >
-                {p.cta}
-              </Button>
-            ) : (
-              <Button variant="outline" className="w-full" asChild>
-                <Link to="/">{p.cta}</Link>
-              </Button>
-            )}
+            <div className="mt-auto">
+              {p.paid ? (
+                <Button
+                  variant={p.highlight ? "default" : "outline"}
+                  className={`w-full font-bold transition-all group-hover:scale-[1.02] ${
+                    p.highlight
+                      ? ""
+                      : "border-primary text-primary group-hover:bg-primary group-hover:text-primary-foreground"
+                  }`}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    toast("Payments are coming soon");
+                  }}
+                >
+                  {p.cta}
+                </Button>
+              ) : (
+                <Button
+                  variant="outline"
+                  className="w-full transition-all group-hover:scale-[1.02] group-hover:border-primary group-hover:text-primary"
+                  asChild
+                >
+                  <Link to="/">{p.cta}</Link>
+                </Button>
+              )}
+            </div>
           </div>
         ))}
       </div>
